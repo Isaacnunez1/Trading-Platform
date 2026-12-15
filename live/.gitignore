@@ -1,0 +1,6 @@
+# Never commit or share these: they unlock your Schwab data access.
+schwab.config.json
+tokens.json
+tokens.json.tmp
+test/tokens.json
+__pycache__/

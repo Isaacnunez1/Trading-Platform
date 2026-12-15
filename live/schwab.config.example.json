@@ -1,0 +1,6 @@
+{
+  "appKey": "PASTE_YOUR_APP_KEY_HERE",
+  "appSecret": "PASTE_YOUR_APP_SECRET_HERE",
+  "callbackUrl": "https://127.0.0.1:8182",
+  "port": 8181
+}

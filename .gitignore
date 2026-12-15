@@ -1,0 +1,5 @@
+# Never commit these: they unlock your Schwab account data.
+schwab.config.json
+tokens.json
+tokens.json.tmp
+__pycache__/
