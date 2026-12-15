@@ -25,7 +25,7 @@ Core idea: trade options the way futures traders trade on a TradingView chart.
 
   Layers 2 and 3 are one **OCO** order. Updates use Schwab's replace-order call, never cancel-then-place.
 - **Announce every negative outcome and its fix beforehand.** Examples: estimate error, IV crush, gaps, wide spreads, exercise at expiration, stale data, login expiry. This is the "risk register" in the spec.
-- **Theta/expiry view** ("If the level is hit" time slider) stays. It's especially useful for swing traders.
+- **Theta/expiry view** stays. Since Dec 15 2026 it's the "If it's hit" choices (Now / In 5 min… for scalping; In 1 hr / At 3:30 PM for day trading) instead of a day slider, because the app now targets scalpers and intraday traders.
 - **Incredibly safe, and avoid legal issues:**
   - No advice and no recommended trades.
   - Every order is set and confirmed by the trader.
@@ -37,13 +37,20 @@ Core idea: trade options the way futures traders trade on a TradingView chart.
 
 **Overall look**
 - TradingView-friendly, close to TradingView's feel rather than thinkorswim's.
+- Not monotone (user asked, Dec 15 2026): green/red candles and volume, a blue accent (`--acc`) for selections and the entry line, matching dark theme. Font: Inter.
+
+**Audience: scalpers and intraday traders (Dec 15 2026)**
+- A **Scalp / Day trade** toggle (`STY` in the code) sets the timeframe (1m / 5m), how far the default TP/SL sit from the price, and the "If it's hit" choices.
+- Expirations are only **0DTE, the next day and this week's Friday** (`exps()`, `LIVE.setExps`). The server asks Schwab for 14 days of chain.
+- Header market clock: time left in the session, amber in the last hour.
+- All times are New York time, whatever the viewer's time zone.
 
 **Navigation**
 - **Mouse wheel over the chart zooms time** (left/right), anchored at the right edge like TradingView. Ctrl+wheel anchors at the cursor.
 - Shift+wheel or a horizontal swipe pans.
 - Wheel over the price scale zooms price.
 - Drag moves the view. Dragging the axes scales them.
-- Alt+R resets, and there's an "Auto" button. Autoscale fits the visible candles.
+- Alt+R resets, and there's an "Auto" button. Autoscale fits the visible candles and the TP/SL lines, and holds still while a line is dragged.
 
 **Timeframes and time display**
 - Timeframes: 1m, 5m, 15m, 1h, 1D. 1-minute candles are included.
@@ -62,15 +69,21 @@ Core idea: trade options the way futures traders trade on a TradingView chart.
 - The "Your levels on SPY" box.
 - AAPL. Symbols are **SPY and QQQ** only for now.
 
-**Option chain columns**
-- **Strike, Bid, Ask, Spread, Delta, Breakeven.**
+**Option chain (redesigned Dec 15 2026, in the style of beginner-friendly broker apps)**
+- Contract header reads like "SPY $602 Call", with expiry, bid, ask and delta under it.
+- Each strike row: "$602 Call", breakeven and the % move needed, the price per share, and the cost per contract. A share-price divider separates in-the-money strikes (shaded) from out-of-the-money ones.
+- **No Spread column** (removed on request). A wide bid/ask gap still shows an alert.
 - Breakeven = strike + ask for calls, and strike - ask for puts.
+
+**Plan / calculator (simplified Dec 15 2026)**
+- Two cards: profit if TP is hit, loss if SL is hit (with % return), a risk vs. reward bar, one sentence. Only urgent alerts show; background rules sit under "Good to know" and in full on the review screen.
 
 ## What exists
 
 | Piece | Where | State |
 |---|---|---|
-| Clickable mockup | `mockup/index.html`, also published as a Claude artifact: https://claude.ai/artifact/T2iwSXkrNgXFiu9pbaFRQa | Demo prices, fully interactive, single self-contained HTML file (canvas chart) |
+| Clickable mockup | `mockup/index.html`, also published as a Claude artifact: https://claude.ai/artifact/T2iwSXkrNgXFiu9pbaFRQa | Older design (before the Dec 15 2026 redesign). Demo prices, single self-contained HTML file |
+| Demo of the current design | `live/public/index.html` opened on its own, also published: https://claude.ai/artifact/TQLjBiQ9du7T9zwJX5jvRa | Current design, demo prices |
 | Live data app | `live/` | Works end to end against a **fake** Schwab server. **Not yet tested against real Schwab.** |
 | Product spec | Claude Docs: https://claude.ai/artifact/VFJic2hE46xcxR1TWUFQCJ | Outdated in places (see below) |
 
@@ -101,7 +114,7 @@ Core idea: trade options the way futures traders trade on a TradingView chart.
   - Run the server with `$env:IOTA_CONFIG="$PWD\test\test.config.json"`.
   - Log in through http://127.0.0.1:8181/auth/start and paste the `https://127.0.0.1:8182/?code=...` URL it redirects to.
 
-### Mockup internals (`mockup/index.html`, same code in `live/public/index.html`)
+### Chart internals (`live/public/index.html`; `mockup/index.html` has the older version of the same code)
 
 - State lives in `S`. Pricing uses Black-Scholes with an erf-based normal CDF, then `est()` and `quote()`.
 - Labels are drawn by `lab()`, and `S.mh` holds the $-amount hit areas.

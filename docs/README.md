@@ -8,4 +8,5 @@ Parts of the spec are older than the mockup. The mockup and live app are current
 - Typing a $ amount to set TP/SL, and labels like `TP:600.85 - 3.88/+$16`.
 - TP/SL moves apply instantly, with no confirm step.
 - Live Schwab data (data only, paper orders).
-- 12-hour clock.
+- 12-hour clock, in New York time.
+- Scalp / Day trade styles, expirations limited to 0DTE, the next day and this Friday, and the chain and plan layout.
