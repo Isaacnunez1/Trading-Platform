@@ -242,7 +242,7 @@ def chain(sym):
         today = date.today()
         r = api_get("/marketdata/v1/chains", {
             "symbol": sym, "contractType": "ALL", "strikeCount": 20, "strategy": "SINGLE",
-            "fromDate": today.isoformat(), "toDate": (today + timedelta(days=60)).isoformat(),
+            "fromDate": today.isoformat(), "toDate": (today + timedelta(days=14)).isoformat(),   # intraday focus: the next two weeks
         }) or {}
         exps, m = {}, {}
         for side, key in (("C", "callExpDateMap"), ("P", "putExpDateMap")):

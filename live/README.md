@@ -45,6 +45,14 @@ Then open <http://127.0.0.1:8181>. Close the black window to stop it.
 
 The header then shows **Schwab live**. The login lasts 7 days, and the header counts down ("Log in again in 6d"). When it runs out, the page asks you to log in again.
 
+## Using it
+
+- **Scalp or Day trade** (top right) sets the chart (1-minute or 5-minute), how close the starting TP/SL lines sit to the price, and the "If it's hit" choices (minutes for scalping; hours or 3:30 PM for day trading).
+- **Expirations** are today's (0DTE), the next one, and this week's Friday. After 4:00 PM ET, today's drops off.
+- **The chain** lists each strike as "$602 Call", with its breakeven, how far the stock has to move to reach it, the price per share and the cost of one contract. The line marked with the share price separates in-the-money strikes (shaded) from out-of-the-money ones.
+- **Your plan** shows what you make if your TP is hit and what you lose if your SL is hit, with a bar comparing the two.
+- The header shows how long the market has left today. It turns amber in the last hour.
+
 ## What the header tells you
 
 | Header | Meaning |
